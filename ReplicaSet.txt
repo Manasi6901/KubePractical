@@ -1,0 +1,57 @@
+#creating ReplicaSet
+
+kubectl get pod
+
+kubectl get rs
+
+
+
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: rs-web
+spec:
+  replicas: 2
+  selector:
+    matchExpressions:   # using set-based selectors
+      - key: app
+        operator: In
+        values:
+          - web
+      - key: region
+        operator: In
+        values:
+          - IN
+      - key: team
+        operator: NotIn
+        values:
+          - dev
+  template:
+    metadata:
+      labels:
+        app: web
+        region: IN
+        team: testing
+    spec:
+      containers:
+      - name: apache-container
+        image: vimal13/apache-webserver-php
+
+kubectl apply -f rs.yml
+
+# Check ReplicaSet
+kubectl get rs
+
+# Check Pods created
+kubectl get pods -l app=web,region=IN,team=testing
+
+kubectl describe pod <ID> -o wide
+
+kubectl delete pod <pod-name>
+
+kubectl get pod
+
+kubectl scale rs rs-web --replicas=5
+
+kubectl get pods -l app=web
+

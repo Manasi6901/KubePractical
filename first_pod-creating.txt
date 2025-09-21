@@ -1,0 +1,26 @@
+#creating pod
+
+kubectl get pods             
+ 
+vim first_pod.yml                  #write
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: mypod1
+  labels:
+    app: web
+spec:
+  containers:
+  - image: "vimal13/apache-webserver-php"
+    name: "c1"
+
+kubectl create -f first_pod.yml                      #create
+kubectl apply -f first_pod.yml                        #apply
+
+kubectl get pods
+ 
+kubectl describe pod <ID> -o wide
+
+ 
+

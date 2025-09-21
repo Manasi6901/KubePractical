@@ -1,0 +1,44 @@
+#creating pod with label
+
+kubectl get pods   
+kubectl get pods  --show-labels
+kubectl describe pods
+          
+kubectl get pods  --selector region=IN
+
+
+vim first_pod.yml                  #write
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: mypod1
+  labels:
+    app: web
+    region: IN
+    team: testing
+spec:
+  containers:
+  - image: "vimal13/apache-webserver-php"
+    name: "c1"
+
+kubectl create -f first_pod.yml                      #create
+kubectl apply -f first_pod.yml                        #apply
+
+kubectl get pods
+kubectl get pods  --show-labels
+
+
+kubectl get pods  --selector region=IN
+
+kubectl get pods  --selector region=IN --show-labels
+
+kubectl get pods  --selector region=US
+
+
+
+ 
+kubectl describe pod <ID> -o wide
+
+ 
+

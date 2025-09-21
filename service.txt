@@ -1,0 +1,85 @@
+#service
+
+kubectl get pod
+
+kubectl get rs
+
+kubectl get svc
+
+vim first_rs_svc.yml
+
+apiVersion: v1
+kind: ReplicationController
+metadata:
+  name: myrc1
+spec:
+  replicas: 1
+  selector:
+    team: prod
+  template:
+    metadata:
+      name: mypod1
+      labels:
+        app: web
+        country: india
+        team: prod
+    spec:
+      containers:
+      - image: "vimal13/apache-webserver-php"
+        name: "c1"
+
+kubectl create -f  first_rs_svc.yml
+
+kubectl apply -f  first_rs_svc.yml
+
+kubectl get pod
+
+kubectl get rs
+
+kubectl get svc
+
+kubectl get pod --show-labels
+
+kubectl expose rs <rs-name>
+
+kubectl delete svc <rs-name>
+
+kubectl expose rs <name_rs> --port --type NodePort     
+
+
+#
+kubectl get svc
+
+vim first_svc.yml
+
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: mysvc1
+spec:
+  type: NodePort
+  selector:
+    team: prod
+    tier: front
+  ports:
+    - targetPort: 80
+      port: 1234
+      nodePort: 30001
+
+kubectl create -f first_svc.yml
+
+kubectl apply -f first_svc.yml
+
+kubectl get svc
+
+kubectl describe svc <svc-name>
+
+minikube ip
+
+curl <ip:30001>
+
+kubectl delete -f first_svc.yml
+
+
+

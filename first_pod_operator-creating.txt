@@ -1,0 +1,89 @@
+#creating pod with  Equality-based operators 
+Equality-based operators in Kubernetes selectors are:
+
+= or == → means equal to
+
+!= → means not equal to
+
+The comma (,) is used to combine multiple label requirements. It works as a logical AND.
+
+kubectl get pods   
+kubectl get pods  --show-labels
+kubectl describe pods
+          
+kubectl get pods  --selector region=IN
+
+
+vim first_pod.yml                  #write
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: mypod1
+  labels:
+    app: web
+    region: IN
+    team: testing
+spec:
+  containers:
+  - image: "vimal13/apache-webserver-php"
+    name: "c1"
+
+kubectl create -f first_pod.yml                      #create
+kubectl apply -f first_pod.yml                        #apply
+
+kubectl get pods
+kubectl get pods  --show-labels
+
+
+kubectl get pods  --selector region=IN
+
+kubectl get pods  --selector region=IN --show-labels
+
+kubectl get pods  --selector region=US
+
+# Get pods where label app=nginx
+kubectl get pods --selector="app=web"
+
+# Get pods where label app is not equal to nginx
+kubectl get pods --selector="app!=web"
+
+
+# Get pods where app=nginx AND env=prod
+kubectl get pods -l "app=web,region=US"
+kubectl get pods -l "app=app,region=US"
+
+
+# Equivalent form (multiple -l flags)
+kubectl get pods -l app=web -l region=IN
+kubectl get pods -l app=web -l region=US
+ 
+kubectl describe pod <ID> -o wide
+
+
+ Set-based selectors with this Pod
+1. Using In
+# Matches if app is either web or api
+kubectl get pods -l 'app in (web,api)'
+
+2. Using NotIn
+# Matches if region is not IN or US
+kubectl get pods -l 'region notin (IN,US)'
+
+3. Using Exists
+# Matches if label "team" exists (value doesn’t matter)
+kubectl get pods -l 'team'
+
+4. Using DoesNotExist
+# Matches pods without the label "env"
+kubectl get pods -l '!env'
+
+
+✅ With your Pod (mypod1), these selectors would behave like:
+
+kubectl get pods -l "app=web" → returns mypod1
+
+kubectl get pods -l 'region in (IN,US)' → returns mypod1
+
+kubectl get pods -l '!env' → returns mypod1 (since no env label exists)
+

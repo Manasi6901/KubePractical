@@ -1,0 +1,65 @@
+#creating pod with ReplicationController
+
+kubectl get pods   
+kubectl get rc
+kubectl describe pods
+          
+
+vim first_rc.yml                  #write
+
+apiVersion: v1
+kind: ReplicationController
+metadata:
+  name: myrc1
+spec:
+  replicas: 1
+  selector:
+    team: prod
+  template:
+    metadata:
+      name: mypod1
+      labels:
+        app: web
+        country: india
+        team: prod
+    spec:
+      containers:
+      - image: "vimal13/apache-webserver-php"
+        name: "c1"
+
+kubectl create -f first_rc.yml                      #create
+kubectl apply -f first_rc.yml                        #apply
+
+kubectl get pods
+kubectl get rc
+kubectl get pods  --show-labels
+kubectl describe rc <RC_ID>
+
+
+kubectl get pods  --selector region=IN
+
+kubectl get pods  --selector region=IN --show-labels
+
+kubectl get pods  --selector region=US
+ 
+kubectl describe pod <ID> -o wide
+
+kubectl delete pods --all
+kubectl get pods
+kubectl get rc
+
+#scaling 
+kubectl scale rc <Rc_name> --replicas=6          #scale out            
+kubectl get pods
+kubectl get rc
+
+
+kubectl scale rc <Rc_name> --replicas=2           #scale in
+ kubectl get pods
+kubectl get rc
+
+#another way to edit/scaling replicas at runtime, 
+kubectl edit rc <rc_name> <pod-name>               #it will open file then edit replicas:5 in it
+
+ 
+

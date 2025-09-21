@@ -1,0 +1,61 @@
+#mysql to setup env variable
+
+kubectl get pod
+kubectl get rs
+
+
+vim mysql_rs.yml
+
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: mysql1
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      team: prod
+  template:
+    metadata:
+      labels:
+        team: prod
+        location: ind
+    spec:
+      containers:
+      - name : "c1"
+        image: "mysql"
+        env:
+        - name: MYSQL_ROOT_PASSWORD
+          value: mypassword
+        - name: MYSQL_DATABASE
+          value: mydb
+        - name: MYSQL_USER
+          value: manasi
+        - name: MYSQL_PASSWORD
+          value: mypassword
+
+kubectl create -f mysql_rs.yml
+kubectl apply -f mysql_rs.yml
+
+kubectl get pod
+kubectl get rs
+kubectl describe pod <pod-name>
+
+
+kubectl describe rs 
+kubectl get pod   #go inside pod
+
+kubectl exec -it <pod-nm> -- bash
+
+>mysql -u manasi -p
+enter pswd:mypassword
+<show databases;
+
+
+
+
+
+
+
+
+

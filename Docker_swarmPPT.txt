@@ -1,0 +1,88 @@
+When we have multi-tier architecture or 3-tier architecture & one single
+container will not work i.e. if one container goes down the entire
+architecture goes down example MySQL database & word press
+ In multi-tier architecture, if one container goes down an entire
+architecture or website goes down
+ If due to any reason, the base system goes down & container is deleted
+swarm will automatically launch the container in another node 
+Swarm cluster gives the capability to make the exact copy of the task in
+another node this concept is called replication
+ Swarm gives us a pre-created load balancer known as a service
+ Whenever we launch a task swarm will always launch one service which
+is known as a load balancer
+
+
+Docker Swarm typically requires less setup and configuration than Kubernetes if you’re building and running your own infrastructure. It offers the same benefits as Kubernetes, like deploying your application through declarative YAML files, automatically scaling services to your desired state, load balancing across containers within the cluster, and security and access control across your services. If you have few workloads running, don’t mind managing your own infrastructure, or don’t need a specific feature Kubernetes offers, then Docker Swarm may be a great choice.
+
+-----------------------------------
+
+In Docker, the  option is used to limit the maximum amount of memory a container can use. This ensures that a container doesn’t consume more memory than what you’ve allocated, helping prevent it from affecting the performance of the other containers or the host system.
+
+You specify the memory limit when you run the container. 
+For example:
+ docker run --memory=512m your-container-image
+
+*If a container tries to use more memory than the limit, it may either get killed by the system or its processes may fail, depending on the configuration.
+*You can specify memory in various units:
+b for bytes
+k for kilobytes
+m for megabytes
+g for gigabytes
+
+*This helps you control resources, especially in environments where multiple containers are running.
+
+-----
+
+
+When you assign `--cpu-shares` to a container, you give it a weight, typically a number like 1024 (the default value). If multiple containers are running and they contend for CPU resources, the share value determines the proportion of CPU each container will get relative to the others.
+
+- This command only has an effect when the CPU resources are limited or under contention. If there’s no contention, all containers can use as much CPU as they need.
+- The `--cpu-shares` value does not represent absolute CPU limits; it's a relative weight used for prioritization.
+
+example - docker run --cpu-shares=512 your-container-image
+
+------------------
+
+Why Monitor Container Logs in Docker?
+Monitoring container logs is crucial for troubleshooting, debugging, and performance analysis. Here’s why:
+
+1. Debugging & Troubleshooting Issues
+Detect errors, crashes, and failed services.
+
+Identify why a container is restarting or exiting unexpectedly.
+
+Example: Check logs if a web server inside the container fails to start.
+
+docker logs my_web_container
+
+2. Application Performance Monitoring
+Track response times, database queries, or API call latencies.
+
+Identify bottlenecks in the application.
+
+3. Security & Compliance
+Detect unauthorized access attempts or security breaches.
+
+Monitor authentication failures in logs.
+
+4. Resource Utilization & Optimization
+Identify high memory/CPU usage errors in logs.
+
+Example: If an app crashes due to an Out of Memory (OOM) error, logs will show it.
+
+5. Auditing & Compliance Tracking
+Maintain an audit trail of what happened inside the container.
+
+Example: Monitor user activities in logs.
+
+6. Real-Time Monitoring & Alerts
+Use docker logs -f to monitor logs live.
+
+docker logs -f my_app
+
+Automate log monitoring using ELK Stack, Prometheus, Grafana, or Loki.
+
+7. Debugging Microservices in Docker Swarm/Kubernetes
+Containers in orchestrators generate logs dynamically.
+
+Centralized logging tools help monitor logs from multiple containers.

@@ -1,0 +1,95 @@
+#deployment - rolling update strategy
+
+kubectl get all
+kubectl explain deployment
+
+vim first_deployment.yml
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mydeployment1
+spec:
+  strategy:
+    type: RollingUpdate
+  replicas: 3
+  selector:
+    matchLabels:
+      team: prod
+  template:
+    metadata:
+      labels:
+        team: prod
+    spec:
+      containers:
+      - name : "c1"
+        image: "vimal13/apache-webserver-php:v1"
+
+kubectl create -f first_deployment.yml
+kubectl apply -f first_deployment.yml
+
+kubectl get deploy
+
+kubectl get pod
+
+kubectl describe deploy
+
+kubectl expose deployment <deploy-nm> --type NodePort --port 80
+
+kubectl get svc
+
+minikube ip
+curl <IP:nodeport>
+curl -s <IP:nodeport>
+
+kubectl rollout history
+
+kubectl rollout status deployment <deploy-nm>
+
+vim first_deployment.yml         #rollout
+change version
+        image: "vimal13/apache-webserver-php:v2"
+
+kubectl apply -f first_deployment.yml
+
+kubectl describe deploy
+
+kubectl describe rs
+kubectl describe pod
+								2nd terminal
+ kubectl get pod                                      |  minikube ip
+ kubectl get pod -w                                  |   kubectl get svc
+              							 |    curl <IP:nodeport>
+								 |   while true; do
+  								 |   curl -s 192.168.59.104:30517
+  								 |  echo -e "\n"
+  								 |  sleep 1
+							         |	done
+								 | 
+
+
+kubectl apply -f first_deployment.yml
+kubectl describe deploy
+
+ kubctl rollout status deployment <deployment-nm>
+ kubectl rollout status deployment <deployment-nm>
+ kubectl rollout history deployment <deployment-nm>
+
+#through CLI
+kubectl set image deployment <deployment-nm>
+ c1=vimal13/apache
+ kubectl set image deployment <deployment-nm>
+ c1=vimal13/apach
+ kubectl set image deployment <deployment-nm>
+ c1=vimal13/apach
+ kubectl rollout status deployment <deployment-nm>
+
+kubectl rollout history deployment mydeployment1 --revision
+ kubectl rollout history deployment mydeployment1 --revision
+ kubectl rollout history deployment mydeployment1 --revision
+
+ kubectl rollout history deployment mydeployment1 --revision
+ kubectl rollout undo deployment mydeployment1
+ kubectl get pod
+
+

@@ -1,0 +1,52 @@
+#setup multitier app
+
+kubectl get secret
+ kubectl get deploy
+ kubectl apply -f mysql_deployment.yml
+
+kubectl create secret generic -h
+  
+ kubectl create secret generic mysecretebox --from-literal=u=manasi --from-literal=p=mypassword
+ kubectl get secret
+kubectl get deploy
+kubectl apply -f mysql_deployment.yml
+vim mysql_deployment.yml
+kubectl expose deployment mysqldb --type ClusterIP --port 3306 --dry-run
+kubectl get svc
+kubectl expose deployment mysqldb --type ClusterIP --port 3306 --dry-run -o yaml
+kubectl expose deployment mysqldb --type ClusterIP --port 3306 --dry-run -o yaml >> mysql_deployment.yml
+vim mysql_deployment.yml
+#add  --- between 2 part
+
+kubectl apply -f mysql_deployment.yml
+kubectl get delpoy
+kubectl get deploy
+kubectl get svc
+kubectl describe svc
+
+kubectl create deployment wpapp --image=wordpress:latest --dry-run -o yaml > wp_deployment.yml
+vim wp_deployment.yml
+kubectl create -f wp_deployment.yml
+kubectl get pod
+kubectl get delpoy
+kubectl get deploy
+kubectl expose deployment wpapp --type NodePort --port=80 --dry-run -o yaml
+kubectl expose deployment wpapp --type NodePort --port=80 --dry-run -o yaml >> wp_deployment.yml
+vim wp_deployment.yml
+#add  --- between 2 part
+
+kubectl create -f wp_deployment.yml
+kubectl apply -f wp_deployment.yml
+kubectl get pod
+ kubectl get svc
+kubectl get rs
+minikube ip
+curl ip:port
+
+http://<1P:port-eg30334>
+
+in case pod is deleted
+kubectl get pod
+kubectl delete pod <pod-nm>
+kubectl get pod
+

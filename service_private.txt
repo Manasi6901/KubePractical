@@ -1,0 +1,50 @@
+#clusterIP service 
+
+kubectl get pod
+
+kubectl get rs
+
+kubectl get svc
+
+vim first_svc_private.yml
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: mysvc1
+spec:
+  type: ClusterIP
+  selector:
+    team: prod
+    tier: front
+  ports:
+    - targetPort: 80
+      port: 1234
+
+kubectl create -f  first_svc_private.yml
+
+kubectl apply -f first_svc_private.yml
+
+kubectl get pod
+
+kubectl get svc
+
+kubectl describe svc <svc-name>
+
+minikube ip
+
+curl <ip:1234>                                             #won`t work
+
+#open minikube on vm  curl <ip:1234>             #it works bcs private
+ 
+kubectl run <pod-nm> --image=vimal13/apache-webserver-php
+kubectl get pod
+kubectl get svc
+kubectl exec -it <pod-nm> -- bash
+curl <ip:1234> 
+
+kubectl delete all --all
+
+
+
+
